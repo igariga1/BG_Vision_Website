@@ -1,0 +1,217 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BG Vision</title>
+    <!-- Load Tailwind CSS from CDN for utility-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom configuration for Tailwind colors and font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#059669', // New: Darker Emerald Green for a professional, earthy look
+                        'secondary': '#34d399', // Light Emerald for accents
+                        'background-dark': '#0f172a', // Slate 900
+                        'card-bg': '#1e293b', // Slate 800
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Apply smooth transitions to all elements for better hover effects */
+        * {
+            transition: all 0.3s ease-in-out;
+        }
+        /* Style for the photo cards with a lift effect on hover */
+        .photo-card {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+        .photo-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+        }
+        /* Highlight focus on the search bar */
+        #search-input:focus {
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.5); /* secondary color glow */
+            border-color: #34d399;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark font-sans text-gray-100 min-h-screen">
+
+    <!-- Header Section (Navigation Bar) -->
+    <header class="bg-card-bg shadow-xl sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-secondary hover:text-primary transition-colors cursor-pointer">
+                BG Vision
+            </h1>
+            <nav class="space-x-6 text-lg">
+                <a href="#gallery" class="text-gray-300 hover:text-secondary font-medium transition-colors">Crops</a>
+                <a href="#about" class="text-gray-300 hover:text-secondary font-medium transition-colors">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content - Identification Database -->
+    <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8" id="gallery">
+        
+        <h2 class="text-4xl font-extrabold text-center mb-4 text-white">Crop Pest Disease Management using AI </h2>
+        <p class="text-center text-gray-400 mb-8 max-w-2xl mx-auto">Explore common crop  pathogens below or use the search bar to filter instantly.</p>
+
+        <!-- Dynamic Search Input - New Feature for Interactivity -->
+        <div class="mb-10 max-w-xl mx-auto">
+            <input type="text" id="search-input" oninput="filterCrops()"
+                   placeholder="Search by crop name or characteristic..." 
+                   class="w-full p-4 rounded-xl border-2 border-card-bg bg-background-dark text-white placeholder-gray-500 focus:outline-none"
+                   aria-label="Search crop database">
+        </div>
+
+        <!-- Photo Grid Section (Now "Crop Grid") -->
+        <!-- Fully responsive layout: 1 column (mobile), 2 columns (tablet), 3 columns (desktop) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10" id="crop-grid">
+
+            <!-- Crop Card 1: Healthy Corn (Maize) -->
+            <div class="photo-card bg-card-bg rounded-xl overflow-hidden">
+                <img src="Images/corn.jpg" 
+                     alt="Corn Leaf" 
+                     class="w-full h-56 object-cover"
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e293b/ffffff?text=Image+Missing';"
+                >
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-secondary mb-2">Corn (Maize)</h3>
+                    <p class="text-sm text-gray-400">Characterized by **large, broad, and long leaves** that emerge from a central stalk. Often used for ethanol and feed.</p>
+                </div>
+            </div>
+
+            <!-- Crop Card 2: Common rust Corn -->
+            <div class="photo-card bg-card-bg rounded-xl overflow-hidden">
+                <img src="Images/corn_Common-Rust.jpeg" 
+                     alt="Wheat Leaf" 
+                     class="w-full h-56 object-cover"
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e293b/ffffff?text=Image+Missing';"
+                >
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-secondary mb-2">Wheat</h3>
+                    <p class="text-sm text-gray-400">Has **long, narrow, and slender leaves** that wrap around the stem. A major source of flour globally.</p>
+                </div>
+            </div>
+
+            <!-- Crop Card 3: Barley -->
+            <div class="photo-card bg-card-bg rounded-xl overflow-hidden">
+                <img src="Images/barley.jpg" 
+                     alt="Barley Leaf" 
+                     class="w-full h-56 object-cover"
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e293b/ffffff?text=Image+Missing';"
+                >
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-secondary mb-2">Barley</h3>
+                    <p class="text-sm text-gray-400">Similar to wheat but often has **shorter, stouter stalks** and **long, slender leaves**. Primarily used for animal feed and brewing.</p>
+                </div>
+            </div>
+
+            <!-- Crop Card 4: Helathy cotton -->
+            <div class="photo-card bg-card-bg rounded-xl overflow-hidden">
+                <img src="Images/cotton.jpeg" 
+                     alt="Clover Leaf" 
+                     class="w-full h-56 object-cover"
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e293b/ffffff?text=Image+Missing';"
+                >
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-secondary mb-2">Clover</h3>
+                    <p class="text-sm text-gray-400">A **forage crop** easily identifiable by its **three-lobed, distinctive leaf structure**. Excellent nitrogen fixer for soil health.</p>
+                </div>
+            </div>
+
+            <!-- Crop Card 5: Healthy tobacco -->
+            <div class="photo-card bg-card-bg rounded-xl overflow-hidden">
+                <img src="Images/tobacco.jpg" 
+                     alt="Rice Leaf" 
+                     class="w-full h-56 object-cover"
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e293b/ffffff?text=Image+Missing';"
+                >
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-secondary mb-2">Rice</h3>
+                    <p class="text-sm text-gray-400">Grows in flooded fields, featuring **long, narrow, light green leaves** that are often slightly drooping. A global staple food.</p>
+                </div>
+            </div>
+
+            <!-- Crop Card 6: Sunburn Tomato -->
+            <div class="photo-card bg-card-bg rounded-xl overflow-hidden">
+                <img src="Images/Tomato_sunburn.jpg" 
+                     alt="Sorghum Leaf" 
+                     class="w-full h-56 object-cover"
+                     onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e293b/ffffff?text=Image+Missing';"
+                >
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-secondary mb-2">Sorghum</h3>
+                    <p class="text-sm text-gray-400">Features **broad leaves** similar to corn, but is known for its **drought resistance** and seed cluster at the top of the stalk.</p>
+                </div>
+            </div>
+            
+        </div>
+        <!-- End of Crop Grid Section -->
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-card-bg mt-16 py-8" id="about">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-xl font-semibold text-white mb-2">About BgVision</h3>
+            <p class="text-gray-400 mb-4 max-w-3xl mx-auto">
+                BgVision is designed to be a quick, intuitive reference for identifying common crop leaves. Built with **HTML, Tailwind CSS**, and a small amount of **JavaScript** for dynamic filtering, this site is fully responsive and optimized for all devices.
+            </p>
+            <p class="text-sm text-gray-500">&copy; 2024 BgVision. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript for dynamic filtering -->
+    <script>
+        /**
+         * Function to filter the displayed crop cards based on the search input.
+         * This function searches the title and description of each card.
+         */
+        function filterCrops() {
+            // 1. Get the current search query, converting it to lowercase for case-insensitive matching
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const grid = document.getElementById('crop-grid');
+            
+            // 2. Select all photo cards within the grid
+            const cards = grid.querySelectorAll('.photo-card');
+
+            // 3. Iterate through each card to check for a match
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+
+                // 4. Check if the query is found in either the title or the description
+                if (title.includes(query) || description.includes(query)) {
+                    // Show the card (display: block, or in Tailwind, an empty class list)
+                    card.style.display = 'block';
+                } else {
+                    // Hide the card
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Initial setup log
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("BgVision website loaded. Dynamic filtering initialized.");
+            
+            // Re-apply the filter function to the input element on load
+            document.getElementById('search-input').addEventListener('input', filterCrops);
+        });
+    </script>
+</body>
+</html>
